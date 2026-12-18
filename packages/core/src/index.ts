@@ -1,4 +1,5 @@
 import { z } from "zod";
+export type { Database } from "./database.generated";
 export const credentialsSchema = z.object({
   email: z.email(),
   password: z.string().min(12).max(128),

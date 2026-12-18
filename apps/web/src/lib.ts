@@ -1,11 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
-import { publicConfiguration } from "@vagasobmedida/core";
+import { publicConfiguration, type Database } from "@vagasobmedida/core";
 const config = publicConfiguration(
   import.meta.env.VITE_SUPABASE_URL,
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
 );
 export const supabase = config
-  ? createClient(config.url, config.key, {
+  ? createClient<Database>(config.url, config.key, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,

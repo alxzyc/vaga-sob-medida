@@ -128,7 +128,8 @@ export default function AuthPage({
           <span className="eyebrow">{m.brand}</span>
           <h2>{title}</h2>
           <p className="muted">{description}</p>
-          {mode === "update" && !auth.session ? (
+          {mode === "update" && feedback === m.updated ? null : mode ===
+              "update" && !auth.session ? (
             <>
               <p role="alert">{m.expired}</p>
               <Link to="/recuperar-senha">{m.resetTitle}</Link>

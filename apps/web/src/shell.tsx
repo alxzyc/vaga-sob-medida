@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { NavLink, Outlet } from "react-router";
 import {
   LayoutDashboard,
@@ -19,14 +19,19 @@ import {
 import { m } from "./messages";
 import { supabase } from "./lib";
 import { Button } from "./components/button";
+function subscribeTheme(onChange: () => void) {
+  window.addEventListener("themechange", onChange);
+  return () => window.removeEventListener("themechange", onChange);
+}
 export function ThemeButton() {
-  const [dark, setDark] = useState(
-    document.documentElement.dataset.theme === "dark",
+  const dark = useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.dataset.theme === "dark",
   );
   function toggle() {
     const next = !dark;
-    setDark(next);
     document.documentElement.dataset.theme = next ? "dark" : "light";
+    window.dispatchEvent(new Event("themechange"));
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
     } catch {

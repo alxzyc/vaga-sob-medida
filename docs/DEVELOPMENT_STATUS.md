@@ -4,7 +4,7 @@
 
 Audit found only a 17-byte README and Git metadata. No application, manifest, configuration, database, dependencies, tests or docs existed. Remote is `alxzyc/vaga-sob-medida`. No local application environment file or Supabase environment-variable names were present. User named the app `vagasobmedida` and authorized pushing to GitHub.
 
-Workstation: Node 26.13.1, pnpm 11.25.0. CI targets Node 24 LTS. Supabase CLI was installed locally. `pnpm db:start` fails: Docker and Podman absent. `supabase projects list` fails: AccessTokenRequiredError. User reports a new Supabase–GitHub connection, which has not exposed a local project ID or authenticated access. No remote database has been modified.
+Workstation: Node 26.13.1, pnpm 11.25.0. CI targets Node 24 LTS. Local Docker is absent. GitHub CI successfully ran Supabase, reset, ten pgTAP assertions and type generation. After the user changed the connector account, project `hkcdoseqybrtftdltplj` (`vaga-sob-medida`) was located. Its public schema and migration history were empty. Migration `20261218033514_identity` was applied, both tables were confirmed RLS-enabled and eight policies exist. No user records were created remotely. Local browser configuration uses its publishable key in an ignored environment file.
 
 ## Ledger
 
@@ -32,8 +32,10 @@ Workstation: Node 26.13.1, pnpm 11.25.0. CI targets Node 24 LTS. Supabase CLI wa
 
 M0 is **partial**. No milestone tags. Component mocks are test-only. No application AI provider or fictional accounts/jobs/statistics exist.
 
-Final local checks: `pnpm check` passed (10 tests, typecheck, lint, build, boundaries and bundle scan); `pnpm test:e2e` passed 4/4; `pnpm format:check` passed. Total JavaScript gzip: 143.4 KiB including lazy routes. No LCP or database latency measurement is claimed. Browser screenshots were inspected at desktop and mobile sizes. Date: 2026-12-18.
+Latest local checks: `pnpm check` passed (11 tests, typecheck, lint, build, boundaries and bundle scan); `pnpm test:e2e` passed 4/4; `pnpm format:check` passed. Configured JavaScript gzip: 195.5 KiB including lazy routes (unconfigured setup build: 143.4 KiB). No LCP or database latency measurement is claimed. Browser screenshots were inspected at desktop and mobile sizes. Date: 2026-12-18.
+
+Update to ledger: identity schema/RLS/FK is **tested** in [CI run 50217484871](https://github.com/alxzyc/vaga-sob-medida/actions/runs/50217484871), all ten pgTAP assertions passed. Generated database types are **implemented**, downloaded from that run's artifact and wired to the Supabase client. CI is **tested** for that revision (frontend, database and gitleaks all passed). New live-auth browser coverage (`pnpm test:auth:live`) is authored and awaiting the next CI run. It uses real local Supabase and Mailpit, never a hosted database. Vercel build/SPA/security configuration is implemented, not deployed or verified live.
 
 ## Next gate
 
-Use an accessible development Supabase instance, run fresh migrations and pgTAP, generate types, exercise real confirmation/recovery and verify remote CI. A frontend build does not satisfy backend or full-product acceptance.
+Run the new real confirmation/recovery browser test and verify hosted Auth redirect/SMTP configuration. Continue to M1 only after the M0 exit gate is met. This repository remains a partial product, with M1–M8 not started.

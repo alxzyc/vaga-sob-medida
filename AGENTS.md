@@ -11,6 +11,7 @@ Use Node 24 LTS and pnpm 11.25.0. `pnpm install`, then `pnpm dev`. Copy `.env.ex
 - `pnpm test:e2e`: desktop/mobile Chromium and axe checks. First run `pnpm exec playwright install chromium`.
 - `pnpm db:start`, `pnpm db:reset`, `pnpm test:db`: local Supabase and pgTAP; requires Docker.
 - `pnpm db:types`: generate types from the migrated database; never handwrite generated types.
+- `pnpm test:auth:live`: real local Supabase/Mailpit browser auth; loopback-only, requires Docker stack and a free port 5173. Setup-only browser tests use port 5174 with empty public configuration.
 
 ## Rules
 
