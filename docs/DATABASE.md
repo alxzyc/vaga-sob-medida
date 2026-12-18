@@ -1,0 +1,5 @@
+# Database
+
+The first migration defines `profiles` and `user_settings`, each with UUID ID/owner, UTC timestamps, `(id, user_id)` uniqueness and CRUD RLS. Settings references profiles through a composite owner FK. A trigger creates identity records on auth signup; its SECURITY DEFINER function has empty search_path and no public execute permission. Another trigger maintains updated_at. Auth user deletion cascades identity records. This is not the full privacy-deletion workflow.
+
+Seed is empty. `supabase/tests/identity.test.sql` passed all ten assertions in GitHub CI run 50217484871 on 2026-12-18. Types in `packages/core/src/database.generated.ts` were downloaded from that run's actual database-generated artifact; CI checks drift. The same identity migration was applied to the initially empty hosted project `hkcdoseqybrtftdltplj`, and its filename matches the recorded remote version `20261218033514`. Both hosted tables have RLS and eight CRUD policies. Jobs/indexes and the 10,000-job latency benchmark are not implemented or measured.

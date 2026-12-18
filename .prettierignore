@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+dist
+node_modules
+test-results
+playwright-report
+packages/core/src/database.generated.ts
+docs/PRODUCT_SPECIFICATION.md
